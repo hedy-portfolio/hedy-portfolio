@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原欢Hedy - 产品经理作品集</title>
+    <meta name="description" content="原欢Hedy的产品经理作品集，展示原型设计、交互视频、项目框架等专业作品">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #f8f9fc;
+            --bg-white: #ffffff;
+            --bg-section: #f1f3f8;
+            --accent: #3b5998;
+            --accent-hover: #2d4373;
+            --accent-light: #e8eef6;
+            --text-primary: #1d1d1f;
+            --text-secondary: #4a4a4f;
+            --text-muted: #8e8e93;
+            --border: #e5e5ea;
+            --border-light: #f0f0f5;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent);
+            z-index: 101;
+            transition: width 0.1s linear;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 0.8rem 2rem;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+        nav .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .logo {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav .logo .dot {
+            width: 7px; height: 7px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        nav .nav-links a:hover { color: var(--accent); }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            background: var(--bg-white);
+        }
+        .hero-content {
+            max-width: 1100px;
+            text-align: center;
+        }
+        .hero-tag {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+        }
+        .hero-name {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+        }
+        .hero-name .accent-text { color: var(--accent); }
+        .hero-title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        .hero-desc {
+            max-width: 520px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        .btn {
+            padding: 0.65rem 1.8rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: var(--bg-white);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3.5rem;
+            margin-top: 3.5rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-tag {
+            display: inline-block;
+            padding: 0.3rem 0.9rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 460px;
+            margin: 0 auto;
+            font-size: 0.92rem;
+        }
+
+        /* About Section */
+        .about-section-bg {
+            background: var(--bg-white);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .about-card {
+            background: var(--bg);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.25s ease;
+        }
+        .about-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+        }
+        .about-card .card-icon {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .about-card .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+        .about-card .card-text {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .skill-item {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 1.2rem;
+            transition: all 0.2s ease;
+        }
+        .skill-item:hover {
+            border-color: var(--accent);
+        }
+        .skill-item .skill-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .skill-item .skill-name { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.5rem; }
+        .skill-item .skill-level {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .skill-item .skill-level-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 1s ease;
+        }
+
+        /* Works Section */
+        .works-section-bg {
+            background: var(--bg-white);
+        }
+        .works-filter {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 2.5rem;
+        }
+        .filter-btn {
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            background: var(--bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .work-card {
+            background: var(--bg);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .work-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border);
+        }
+        .work-card .work-preview {
+            width: 100%;
+            height: 200px;
+            background: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .work-card .work-preview .preview-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            opacity: 0.25;
+        }
+        .work-card .work-preview .preview-badge {
+            position: absolute;
+            top: 0.8rem; left: 0.8rem;
+            padding: 0.25rem 0.6rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+        .work-card .work-preview .preview-hover {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(59,89,152,0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: white;
+        }
+        .work-card:hover .preview-hover { opacity: 1; }
+        .work-card .work-info { padding: 1.2rem; }
+        .work-card .work-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+        .work-card .work-desc {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+        }
+        .work-card .work-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .work-card .work-tags span {
+            padding: 0.2rem 0.6rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0; bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 1.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0.35rem;
+            width: 10px; height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 2px solid var(--bg);
+        }
+        .timeline-item .time-period {
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .timeline-item .time-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .timeline-item .time-company {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-item .time-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--bg-white);
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .contact-link {
+            padding: 0.8rem 1.5rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.88rem;
+        }
+        .contact-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        /* Footer */
+        footer {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            background: var(--bg);
+        }
+
+        /* QR Modal */
+        .qr-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .qr-modal.active { display: flex; }
+        .qr-modal-content {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+            max-width: 360px;
+            box-shadow: var(--shadow-lg);
+        }
+        .qr-modal-content .qr-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-primary);
+        }
+        .qr-modal-content .qr-subtitle {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-bottom: 1.5rem;
+        }
+        .qr-image-container {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        .qr-close {
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Scroll Animations */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        .animate-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .hero-name { font-size: 2.5rem; }
+            .hero-title { font-size: 1rem; }
+            .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+            .stat-number { font-size: 1.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .skills-container { grid-template-columns: repeat(2, 1fr); }
+            .works-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.6rem; }
+            .hero-actions { flex-direction: column; align-items: center; }
+            .contact-links { flex-direction: column; align-items: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-name { font-size: 2rem; }
+            .skills-container { grid-template-columns: 1fr; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="dot"></span>
+                <span>Hedy · 产品作品集</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">能力矩阵</a></li>
+                <li><a href="#works">作品展示</a></li>
+                <li><a href="#experience">项目经历</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+            <button class="mobile-toggle" onclick="toggleMobileNav()">☰</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-tag">产品经理 · 用户体验 · 数据驱动</div>
+                <h1 class="hero-name">原<span class="accent-text">欢</span> Hedy</h1>
+                <p class="hero-title">产品经理作品集 Portfolio</p>
+                <p class="hero-desc">用设计思维定义产品方向，用数据洞察驱动增长决策，用交互体验构建用户价值</p>
+                <div class="hero-actions">
+                    <a href="#works" class="btn btn-primary">查看作品</a>
+                    <button class="btn btn-secondary" onclick="showQR()">扫码查看</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">主导项目</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">原型设计</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">交互方案</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3年</div>
+                        <div class="stat-label">产品经验</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <div class="about-section-bg">
+            <section id="about">
+                <div class="section-header animate-in">
+                    <span class="section-tag">关于我</span>
+                    <h2 class="section-title">产品思维 × 设计表达 × 数据驱动</h2>
+                    <p class="section-desc">从0到1的产品全生命周期管理，注重用户体验与商业价值的平衡</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card animate-in">
+                        <div class="card-icon">🎨</div>
+                        <div class="card-title">原型设计能力</div>
+                        <div class="card-text">
+                            熟练使用 Figma / Axure / Sketch 进行高保真原型设计，擅长从用户场景出发构建交互流程，输出清晰的产品方案文档。
+                        </div>
+                    </div>
+                    <div class="about-card animate-in">
+                        <div class="card-icon">📊</div>
+                        <div class="card-title">数据分析能力</div>
+                        <div class="card-text">
+                            通过埋点数据、A/B测试、用户访谈等方式验证产品假设，善于从数据中发现机会点，以增长指标为导向优化产品策略。
+                        </div>
+                    </div>
+                    <div class="about-card animate-in">
+                        <div class="card-icon">🔄</div>
+                        <div class="card-title">交互设计能力</div>
+                        <div class="card-text">
+                            深入理解用户行为路径，设计符合直觉的交互方案。擅长制作交互视频，通过动态演示传达产品体验理念。
+                        </div>
+                    </div>
+                    <div class="about-card animate-in">
+                        <div class="card-icon">🧩</div>
+                        <div class="card-title">项目架构能力</div>
+                        <div class="card-text">
+                            擅长梳理复杂业务逻辑，构建清晰的项目框架与模块拆解方案，确保产品迭代节奏合理、资源分配高效。
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Skills -->
+        <section id="skills">
+            <div class="section-header animate-in">
+                <span class="section-tag">能力矩阵</span>
+                <h2 class="section-title">技能与工具栈</h2>
+                <p class="section-desc">产品经理的核心竞争力</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">🎯</div>
+                    <div class="skill-name">产品规划</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:95%"></div></div>
+                </div>
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">🎨</div>
+                    <div class="skill-name">Figma原型设计</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:90%"></div></div>
+                </div>
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">📐</div>
+                    <div class="skill-name">Axure交互原型</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:85%"></div></div>
+                </div>
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">📊</div>
+                    <div class="skill-name">数据分析</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:88%"></div></div>
+                </div>
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">🧩</div>
+                    <div class="skill-name">项目框架搭建</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:92%"></div></div>
+                </div>
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">📝</div>
+                    <div class="skill-name">需求文档撰写</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:90%"></div></div>
+                </div>
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">🔄</div>
+                    <div class="skill-name">交互视频制作</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:80%"></div></div>
+                </div>
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">💡</div>
+                    <div class="skill-name">用户调研</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:85%"></div></div>
+                </div>
+                <div class="skill-item animate-in">
+                    <div class="skill-icon">📈</div>
+                    <div class="skill-name">增长策略</div>
+                    <div class="skill-level"><div class="skill-level-fill" style="width:78%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Works -->
+        <div class="works-section-bg">
+            <section id="works">
+                <div class="section-header animate-in">
+                    <span class="section-tag">作品展示</span>
+                    <h2 class="section-title">精选项目作品集</h2>
+                    <p class="section-desc">原型设计 · 交互视频 · 项目框架 · 产品策略</p>
+                </div>
+                <div class="works-filter animate-in">
+                    <button class="filter-btn active" onclick="filterWorks('all')">全部</button>
+                    <button class="filter-btn" onclick="filterWorks('prototype')">原型设计</button>
+                    <button class="filter-btn" onclick="filterWorks('video')">交互视频</button>
+                    <button class="filter-btn" onclick="filterWorks('framework')">项目框架</button>
+                    <button class="filter-btn" onclick="filterWorks('strategy')">产品策略</button>
+                </div>
+                <div class="works-grid" id="worksGrid">
+                    <div class="work-card animate-in" data-category="prototype">
+                        <div class="work-preview">
+                            <span class="preview-icon">📱</span>
+                            <span class="preview-badge">原型设计</span>
+                            <div class="preview-hover">查看详情 →</div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">社交电商App原型</h3>
+                            <p class="work-desc">完整社交电商产品高保真原型，包含首页、发现、购物车、个人中心等核心模块，设计15+关键页面及交互流程</p>
+                            <div class="work-tags">
+                                <span>Figma</span><span>高保真</span><span>社交电商</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="work-card animate-in" data-category="video">
+                        <div class="work-preview" style="background:#e0e7f1">
+                            <span class="preview-icon">🎬</span>
+                            <span class="preview-badge">交互视频</span>
+                            <div class="preview-hover">播放视频 →</div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">支付流程交互演示</h3>
+                            <p class="work-desc">通过动态交互视频展示支付全流程，从订单确认到支付成功，突出核心交互节点与异常处理方案</p>
+                            <div class="work-tags">
+                                <span>交互视频</span><span>支付流程</span><span>用户路径</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="work-card animate-in" data-category="framework">
+                        <div class="work-preview" style="background:#d4dbe8">
+                            <span class="preview-icon">🧩</span>
+                            <span class="preview-badge">项目框架</span>
+                            <div class="preview-hover">查看架构 →</div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">SaaS产品架构设计</h3>
+                            <p class="work-desc">B端SaaS产品的整体架构拆解，模块化梳理核心功能、权限体系、数据流转，输出完整的产品架构文档</p>
+                            <div class="work-tags">
+                                <span>架构设计</span><span>B端SaaS</span><span>模块拆解</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="work-card animate-in" data-category="prototype">
+                        <div class="work-preview" style="background:#d8e0ed">
+                            <span class="preview-icon">🖥️</span>
+                            <span class="preview-badge">原型设计</span>
+                            <div class="preview-hover">查看详情 →</div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">数据看板Web端原型</h3>
+                            <p class="work-desc">运营数据看板产品原型设计，整合多维度数据展示，支持自定义筛选与报表导出，服务运营决策</p>
+                            <div class="work-tags">
+                                <span>数据看板</span><span>Web端</span><span>运营分析</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="work-card animate-in" data-category="strategy">
+                        <div class="work-preview" style="background:#cdd5e3">
+                            <span class="preview-icon">📈</span>
+                            <span class="preview-badge">产品策略</span>
+                            <div class="preview-hover">查看策略 →</div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">用户增长策略方案</h3>
+                            <p class="work-desc">基于用户生命周期模型设计增长策略，涵盖获客、激活、留存、变现与传播各阶段的关键举措与数据目标</p>
+                            <div class="work-tags">
+                                <span>增长策略</span><span>AARRR</span><span>数据驱动</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="work-card animate-in" data-category="video">
+                        <div class="work-preview" style="background:#dce3ef">
+                            <span class="preview-icon">🎥</span>
+                            <span class="preview-badge">交互视频</span>
+                            <div class="preview-hover">播放视频 →</div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">注册引导流程演示</h3>
+                            <p class="work-desc">新用户注册引导交互视频，展示渐进式信息采集与趣味化引导设计，提升注册转化率</p>
+                            <div class="work-tags">
+                                <span>交互视频</span><span>注册引导</span><span>转化优化</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Experience -->
+        <section id="experience">
+            <div class="section-header animate-in">
+                <span class="section-tag">项目经历</span>
+                <h2 class="section-title">产品旅程</h2>
+                <p class="section-desc">从0到1的产品实战履历</p>
+            </div>
+            <div class="timeline animate-in">
+                <div class="timeline-item">
+                    <div class="time-period">2024.06 - 至今</div>
+                    <div class="time-title">高级产品经理</div>
+                    <div class="time-company">某互联网科技公司 · 产品部</div>
+                    <div class="time-desc">
+                        主导社交电商平台产品迭代，从需求洞察到上线验收全流程把控。设计高保真原型20+套，制作交互演示视频10+个，推动核心指标DAU增长35%。
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-period">2023.03 - 2024.05</div>
+                    <div class="time-title">产品经理</div>
+                    <div class="time-company">某SaaS服务商 · B端产品组</div>
+                    <div class="time-desc">
+                        负责B端SaaS产品模块设计与迭代，搭建完整产品架构与权限体系。通过用户调研与数据分析持续优化核心流程，客户满意度提升至92%。
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-period">2022.07 - 2023.02</div>
+                    <div class="time-title">初级产品经理</div>
+                    <div class="time-company">某初创科技公司 · 产品团队</div>
+                    <div class="time-desc">
+                        从0到1搭建运营数据看板产品，独立完成Web端与移动端原型设计。通过交互视频降低跨团队沟通成本，加速需求评审效率提升40%。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <div class="contact-section" id="contact">
+            <div class="section-header animate-in">
+                <span class="section-tag">联系方式</span>
+                <h2 class="section-title">期待与您交流</h2>
+                <p class="section-desc">如果您对我的作品感兴趣，欢迎随时联系</p>
+            </div>
+            <div class="contact-links animate-in">
+                <a href="mailto:hedy@example.com" class="contact-link">
+                    <span>📧</span> <span>邮箱联系</span>
+                </a>
+                <a href="#" class="contact-link" onclick="showQR(); return false;">
+                    <span>📱</span> <span>扫码查看作品集</span>
+                </a>
+                <a href="#" class="contact-link">
+                    <span>💬</span> <span>微信咨询</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- QR Modal -->
+    <div class="qr-modal" id="qrModal">
+        <div class="qr-modal-content">
+            <h3 class="qr-title">扫码查看作品集</h3>
+            <p class="qr-subtitle">面试官可随时扫码浏览原欢Hedy的作品</p>
+            <div class="qr-image-container">
+                <canvas id="qrCanvas" width="200" height="200"></canvas>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.78rem; margin-bottom:1.2rem;">二维码活码 · 内容可随时更新</p>
+            <button class="qr-close" onclick="closeQR()">关闭</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 原欢Hedy · 产品经理作品集</p>
+    </footer>
+
+    <script>
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+
+        // Filter Works
+        function filterWorks(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.work-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // QR Modal
+        function showQR() { document.getElementById('qrModal').classList.add('active'); }
+        function closeQR() { document.getElementById('qrModal').classList.remove('active'); }
+
+        // Generate decorative QR pattern on canvas
+        function generateQR() {
+            const canvas = document.getElementById('qrCanvas');
+            const ctx = canvas.getContext('2d');
+            const size = 200;
+            const modules = 25;
+            const ms = size / modules;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            ctx.fillStyle = '#3b5998';
+
+            function drawRect(x, y, w, h, fill) {
+                ctx.fillStyle = fill ? '#3b5998' : '#ffffff';
+                ctx.fillRect(x * ms, y * ms, w * ms, h * ms);
+            }
+
+            // Position detection - top-left
+            drawRect(0, 0, 7, 7, 1); drawRect(1, 1, 5, 5, 0); drawRect(2, 2, 3, 3, 1);
+            // Position detection - top-right
+            drawRect(18, 0, 7, 7, 1); drawRect(19, 1, 5, 5, 0); drawRect(20, 2, 3, 3, 1);
+            // Position detection - bottom-left
+            drawRect(0, 18, 7, 7, 1); drawRect(1, 19, 5, 5, 0); drawRect(2, 20, 3, 3, 1);
+            // Alignment
+            drawRect(16, 16, 5, 5, 1); drawRect(17, 17, 3, 3, 0); drawRect(18, 18, 1, 1, 1);
+
+            // Timing patterns
+            for (let i = 8; i < 17; i++) {
+                if (i % 2 === 0) { drawRect(i, 6, 1, 1, 1); drawRect(6, i, 1, 1, 1); }
+            }
+
+            // Separator zones
+            drawRect(7, 0, 1, 8, 0); drawRect(0, 7, 8, 1, 0);
+            drawRect(18, 7, 7, 1, 0); drawRect(24, 0, 1, 8, 0);
+            drawRect(7, 18, 1, 7, 0); drawRect(0, 24, 8, 1, 0);
+
+            // Data modules
+            ctx.fillStyle = '#3b5998';
+            const data = [
+                [8,8],[8,10],[8,12],[8,14],[8,16],
+                [10,8],[10,9],[10,11],[10,13],[10,15],[10,17],
+                [12,8],[12,10],[12,12],[12,14],[12,16],
+                [14,8],[14,9],[14,11],[14,13],[14,15],[14,17],
+                [16,8],[16,10],[16,12],[16,14],
+                [8,9],[9,8],[9,10],[9,12],[9,14],[9,16],
+                [11,8],[11,10],[11,12],[11,14],[11,16],[11,17],
+                [13,8],[13,10],[13,12],[13,14],[13,16],
+                [15,8],[15,10],[15,12],[15,14],[15,16],
+                [17,8],[17,10],[17,12],[17,14],
+                [8,19],[8,20],[8,22],[8,24],
+                [10,19],[10,21],[10,23],
+                [12,19],[12,20],[12,22],[12,24],
+                [14,19],[14,21],[14,23],
+                [16,19],[16,20],[16,22],
+                [19,8],[19,10],[19,12],[19,14],[19,16],
+                [21,8],[21,10],[21,12],[21,14],[21,16],
+                [23,8],[23,10],[23,12],[23,14],
+                [19,19],[19,21],[19,23],
+                [21,19],[21,21],[21,23],
+                [23,19],[23,21],[23,23],
+            ];
+            data.forEach(([x,y]) => ctx.fillRect(x * ms, y * ms, ms, ms));
+
+            // Center brand mark
+            ctx.fillStyle = '#3b5998';
+            ctx.fillRect(11 * ms, 11 * ms, 3 * ms, 3 * ms);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 14px Inter';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('H', 12.5 * ms, 12.5 * ms);
+        }
+        generateQR();
+
+        // Mobile nav
+        function toggleMobileNav() {
+            const links = document.querySelector('.nav-links');
+            if (links.style.display === 'flex') {
+                links.style.display = 'none';
+            } else {
+                links.style.display = 'flex';
+                links.style.flexDirection = 'column';
+                links.style.position = 'absolute';
+                links.style.top = '100%';
+                links.style.left = '0';
+                links.style.right = '0';
+                links.style.background = 'white';
+                links.style.padding = '1rem 2rem';
+                links.style.gap = '0.8rem';
+                links.style.borderBottom = '1px solid var(--border)';
+                links.style.boxShadow = 'var(--shadow-md)';
+            }
+        }
+    </script>
+</body>
+</html>
